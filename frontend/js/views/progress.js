@@ -41,7 +41,7 @@ Views.Progress = () => {
                     <div style="padding: 16px; background-color: var(--bg-tertiary); border-radius: 8px; grid-column: span 2;">
                         <div style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 4px;">Average Assessment Score</div>
                         <div class="progress-bar-container" style="margin-bottom: 8px;">
-                            <div class="progress-bar-fill" style="width: ${progress.averageScore}%; background-color: ${progress.averageScore > 70 ? 'var(--success)' : 'var(--warning)'};"></div>
+                            <div class="progress-bar-fill" style="width: ${progress.averageScore}%; background-color: ${progress.averageScore > 70 ? 'var(--success)' : 'var(--warning)'};" ></div>
                         </div>
                         <div style="font-weight: 600;">${Math.round(progress.averageScore)}%</div>
                     </div>
