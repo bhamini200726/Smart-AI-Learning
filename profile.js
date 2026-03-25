@@ -38,6 +38,11 @@ Views.Profile = () => {
                         <input type="email" class="form-control" value="${user.email || ''}">
                     </div>
                     <div class="form-group">
+                        <label>Profile Photo (File Upload HTML)</label>
+                        <input type="file" id="profile-photo-input" class="form-control" accept="image/*">
+                        <small id="profile-photo-name" style="display:block; margin-top:8px; color: var(--text-secondary);">No file chosen</small>
+                    </div>
+                    <div class="form-group">
                         <label>Study Goal (Hours/Week)</label>
                         <input type="number" class="form-control" value="10">
                     </div>
@@ -57,7 +62,7 @@ Views.Profile = () => {
                         </label>
                     </div>
 
-                    <button type="button" class="btn-primary" onclick="App.showToast('Profile updated successfully!')" style="max-width: 200px; margin-top: 24px;">Save Changes</button>
+                    <button type="submit" class="btn-primary" style="max-width: 200px; margin-top: 24px;">Save Changes</button>
                 </form>
             </div>
         </div>
@@ -65,6 +70,29 @@ Views.Profile = () => {
 };
 
 Views.initProfile = () => {
+    const profileForm = document.getElementById('profile-form');
+    const photoInput = document.getElementById('profile-photo-input');
+    const photoName = document.getElementById('profile-photo-name');
+
+    if (photoInput) {
+        photoInput.addEventListener('change', (event) => {
+            const file = event.target.files && event.target.files[0];
+            photoName.innerText = file ? file.name : 'No file chosen';
+        });
+    }
+
+    if (profileForm) {
+        profileForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const file = photoInput && photoInput.files && photoInput.files[0];
+            if (file) {
+                App.showToast(`Profile saved with file: ${file.name}`);
+            } else {
+                App.showToast('Profile saved (no file selected)');
+            }
+            // Here we can save the file metadata or upload data as needed.
+        });
+    }
     const logoutBtn = document.getElementById('logout-btn-page');
     if (logoutBtn) {
         logoutBtn.onclick = () => App.logout();
